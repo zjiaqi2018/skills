@@ -97,6 +97,12 @@ it is known sufficient or merely a candidate condition.
 - Define each variable, function, operator, space, norm, index, and parameter
   when it first appears. Include domains, codomains, and dependencies whenever
   they matter.
+- Label every equation that defines a symbol. When that symbol is later
+  reintroduced in prose or at the start of a new derivation block, cite its
+  defining equation explicitly, for example, “the discrete energy \(E^n\)
+  defined in equation (7).” Cite the relevant definitions once at the start of
+  a contiguous calculation; do not burden every repeated algebraic occurrence
+  inside that calculation with the same reference.
 - Preserve conditional solutions, branch choices, singular cases, and parameter
   restrictions instead of silently selecting a convenient branch.
 - Distinguish a formal derivation, a theorem-level proof, a computer-assisted
@@ -157,8 +163,8 @@ evidence, not as a substitute for mathematical reasoning.
 | Mode | Minimum output |
 |---|---|
 | `compute` | Result, assumptions/domain, method, verification |
-| `derive` | First-use definitions, hypotheses, stepwise derivation, theorem/source citations, final statement |
-| `analyze` | Definitions, property and norm, hypotheses, stepwise argument, theorem/source citations, limitations |
+| `derive` | First-use definitions, defining-equation cross-references, hypotheses, stepwise derivation, theorem/source citations, final statement |
+| `analyze` | Definitions and defining-equation cross-references, property and norm, hypotheses, stepwise argument, theorem/source citations, limitations |
 | `implement` | Mathematical-to-code map, changed files, build/run command, tests |
 | `debug` | Reproduction, competing hypotheses, evidence, root cause, targeted remedy |
 | `verify` | Verification question, reference truth, refinement matrix, pass/fail criteria, results |

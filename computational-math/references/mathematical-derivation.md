@@ -22,6 +22,7 @@ Before deriving, record:
 - independent variables and their domains;
 - unknown fields, scalar/vector/tensor type, and function spaces;
 - parameters, signs, dimensions, admissible ranges, and limiting regimes;
+- the equation number or label defining each equation-defined symbol;
 - initial, essential, natural, periodic, interface, and far-field conditions;
 - regularity needed for differentiation, integration by parts, traces, or
   compactness;
@@ -72,17 +73,19 @@ Use a visible proof ledger:
 1. State the proposition with quantified variables and hypotheses.
 2. Define every newly introduced variable, function, operator, space, and norm
    at its first occurrence.
-3. Name the test function, identity, inequality, or theorem used at each step,
+3. Label each defining equation and cite that equation whenever its symbol is
+   reintroduced after the definition or used to begin a new derivation block.
+4. Name the test function, identity, inequality, or theorem used at each step,
    and cite a verified source for substantive external results.
-4. Map every theorem hypothesis to a previously stated assumption or estimate.
-5. Preserve equality versus inequality signs carefully.
-6. Mark cancellations and the boundary conditions responsible for them.
-7. Track constants and their dependence on mesh size, timestep, parameters, and
+5. Map every theorem hypothesis to a previously stated assumption or estimate.
+6. Preserve equality versus inequality signs carefully.
+7. Mark cancellations and the boundary conditions responsible for them.
+8. Track constants and their dependence on mesh size, timestep, parameters, and
    solution norms.
-8. State where Young, Hölder, Cauchy--Schwarz, Poincaré, Korn, inverse,
+9. State where Young, Hölder, Cauchy--Schwarz, Poincaré, Korn, inverse,
    interpolation, or discrete Grönwall inequalities enter.
-9. Verify that terms can be absorbed under the stated restrictions.
-10. Restate the conclusion in the requested norm and identify any unresolved
+10. Verify that terms can be absorbed under the stated restrictions.
+11. Restate the conclusion in the requested norm and identify any unresolved
     formal step.
 
 For energy laws, define the energy and dissipation first, then derive

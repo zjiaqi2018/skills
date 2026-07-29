@@ -7,6 +7,7 @@ formal manipulations is not automatically a proof.
 ## Contents
 
 - Statement and notation contract
+- Definition-to-equation traceability
 - Mandatory proof-status decision
 - Step-by-step proof protocol
 - Theorem application protocol
@@ -30,9 +31,38 @@ Before the argument:
    everywhere, weakly, distributionally, or in expectation.
 5. Fix conventions for signs, normals, traces, transforms, complex branches,
    and generic constants.
+6. Assign a stable number or label to every equation that defines a symbol,
+   operator, functional, sequence, residual, norm, energy, or auxiliary
+   quantity.
 
 Do not rely on a notation table to excuse an undefined first occurrence. A
 notation table may summarize definitions after they have appeared in the text.
+
+## Keep Equation-Defined Symbols Traceable
+
+Maintain a definition ledger while writing:
+
+| Symbol | Meaning | Defining equation |
+|---|---|---|
+| \(E^n\) | Discrete energy at time level \(n\) | equation (7) |
+
+Use stable equation numbers or semantic labels. When a symbol defined by an
+equation later appears in prose, a new section, or a new derivation block,
+write “\(E^n\), defined in equation (7),” “the residual \(R_h\) from equation
+(12),” or an equally explicit cross-reference. Never force the reader to search
+for an unnumbered definition or rely on “as defined above.”
+
+At the beginning of a contiguous calculation, cite all defining equations
+needed by that calculation. Repeated occurrences within the same uninterrupted
+calculation may then omit redundant references. Cite the definition again
+after intervening material, when multiple similarly named objects exist, or
+whenever the symbol's meaning could be ambiguous.
+
+If a definition is changed, assign a new equation number and state explicitly
+whether the new object replaces, specializes, or differs from the earlier one.
+Do not reuse a symbol silently. For an equation imported from a source, retain
+the source's equation number when available and cite the source; otherwise
+assign a local label and say that it is a local restatement.
 
 ## Make a Mandatory Proof-Status Decision
 
@@ -235,6 +265,8 @@ Before delivering the answer, verify:
 - boundary terms, constants, regularity, and parameter restrictions are
   visible;
 - no formal, symbolic, or numerical check is mislabeled as proof;
+- every equation-defined symbol is labeled and later prose or derivation blocks
+  point back to its defining equation;
 - all citations are real, relevant, and sufficiently precise;
 - remaining gaps or unverified references are explicitly identified.
 
