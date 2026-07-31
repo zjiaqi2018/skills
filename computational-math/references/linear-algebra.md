@@ -60,7 +60,9 @@ problem. State norm choices and scaling.
 
 Run `../scripts/matrix_diagnostics.py --help` for supported dense and sparse
 formats. Use full rank, condition, or dense spectrum calculations only for
-moderate matrices.
+moderate matrices. Set `--symmetry-tolerance` from the data scale and numerical
+precision; a tolerance-based diagnostic does not prove exact symmetry or
+positive definiteness.
 
 ## Verify Linear Algebra Implementations
 

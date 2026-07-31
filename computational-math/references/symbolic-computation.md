@@ -3,6 +3,8 @@
 Use this reference for exact equations, algebra, calculus, symbolic model
 manipulation, and computer-assisted checks.
 
+Also read `notation-and-definitions.md` before a multi-equation answer.
+
 ## Contents
 
 - Exact setup
@@ -58,7 +60,10 @@ algebraic roots from decimal approximations.
   partial, total, material, weak, or variational.
 - **Integrals:** check convergence, singularities, parameter ranges, and branch
   conditions; preserve unevaluated integrals when no justified closed form is
-  available.
+  available. For parameter-dependent improper integrals, cite and
+  hypothesis-map every substantive result used to interchange limits,
+  differentiate under the integral, apply Fubini/Tonelli, or take a boundary
+  value; without that support, do not claim a completed proof.
 - **Limits:** check one-sided behavior and path dependence in multiple
   dimensions.
 - **Series:** state expansion point, order, and remainder meaning.

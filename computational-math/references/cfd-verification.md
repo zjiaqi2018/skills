@@ -3,6 +3,9 @@
 Use this reference to verify CFD codes and computed solutions. Keep
 verification separate from validation against experiments or field data.
 
+Read `notation-and-definitions.md` before introducing error metrics, reference
+solutions, tolerances, or uncertainty symbols.
+
 ## Contents
 
 - Verification question
@@ -77,6 +80,13 @@ tested.
 Use `../scripts/convergence_rates.py` for rate calculations, then interpret the
 result using the discretization and solution regularity.
 
+Treat every nominal convergence rate as a theorem-dependent target. Cite an
+inspected estimate, map its regularity, geometry, space, norm, and method
+hypotheses, and mark it `Provisional target` if the source cannot be verified.
+Then follow `reference-acquisition.md` and explicitly ask, “Can you provide
+[specific source or theorem]?” Include its exact destination under
+`references/user-provided/`; never call an uncited order “usual” or “expected.”
+
 ## Audit Conservation and Invariants
 
 Track applicable balances:
@@ -91,7 +101,8 @@ Track applicable balances:
 Define whether each balance should be exact, conservative up to boundary/source
 terms, or dissipative. Use `../scripts/conservation_audit.py` for time-series
 drift, but also compute the expected source and boundary contributions when the
-quantity is not invariant.
+quantity is not invariant. When testing a claim, predeclare `--expect` and
+absolute/relative tolerances; use `--fail-on-violation` in automated checks.
 
 ## Apply Physics-Specific Checks
 

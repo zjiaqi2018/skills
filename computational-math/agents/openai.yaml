@@ -1,4 +1,4 @@
 interface:
   display_name: "Computational Math & CFD"
-  short_description: "Derive mathematics and build verified deal.II solvers"
-  default_prompt: "Use $computational-math to derive the model, implement a deal.II solver, and design a CFD verification plan."
+  short_description: "Rigorous math, numerical analysis, and verified CFD"
+  default_prompt: "Use $computational-math to solve or derive this rigorously, verify every claim, and implement a checked solver when needed."

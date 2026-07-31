@@ -83,8 +83,9 @@ citation protocol in `rigor-and-citations.md`.
 If the estimate does not close under the original assumptions, state
 the applicable failed status from that protocol. Display the uncontrolled term
 and the missing coercivity, sign, regularity, boundary, timestep, mesh, or
-parameter condition. If a restriction closes the estimate, state only the
-resulting conditional theorem.
+parameter condition. If an added restriction closes the estimate, use the
+conditional proof status and state only a conditional stability theorem; never
+retain an unconditional claim.
 
 ## Establish Convergence
 
@@ -99,8 +100,10 @@ resulting conditional theorem.
   regime.
 
 Run `../scripts/convergence_rates.py` on refinement data and inspect both
-pairwise orders and the fitted slope. Explain nonmonotone or pre-asymptotic
-behavior instead of averaging it away.
+pairwise orders, the fitted slope, and its \(R^2\). The helper rejects repeated
+or nonmonotone refinement scales; do not reorder questionable data silently.
+Explain poor fit, nonmonotone errors, or pre-asymptotic behavior instead of
+averaging it away.
 
 ## Choose Space and Time Discretization
 
