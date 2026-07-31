@@ -23,6 +23,8 @@ Before deriving, record:
 - unknown fields, scalar/vector/tensor type, and function spaces;
 - parameters, signs, dimensions, admissible ranges, and limiting regimes;
 - the equation number or label defining each equation-defined symbol;
+- only notation that represents an independent quantity or compresses a
+  genuinely long, compound expression;
 - initial, essential, natural, periodic, interface, and far-field conditions;
 - regularity needed for differentiation, integration by parts, traces, or
   compactness;
@@ -71,21 +73,23 @@ formulations, state the block ordering and the role of every auxiliary variable.
 Use a visible proof ledger:
 
 1. State the proposition with quantified variables and hypotheses.
-2. Define every newly introduced variable, function, operator, space, and norm
+2. Reject any proposed shorthand that merely renames a gradient, Laplacian,
+   divergence, time derivative, or other single standard operator application.
+3. Define every necessary new variable, function, operator, space, and norm
    at its first occurrence.
-3. Label each defining equation and cite that equation whenever its symbol is
+4. Label each defining equation and cite that equation whenever its symbol is
    reintroduced after the definition or used to begin a new derivation block.
-4. Name the test function, identity, inequality, or theorem used at each step,
+5. Name the test function, identity, inequality, or theorem used at each step,
    and cite a verified source for substantive external results.
-5. Map every theorem hypothesis to a previously stated assumption or estimate.
-6. Preserve equality versus inequality signs carefully.
-7. Mark cancellations and the boundary conditions responsible for them.
-8. Track constants and their dependence on mesh size, timestep, parameters, and
+6. Map every theorem hypothesis to a previously stated assumption or estimate.
+7. Preserve equality versus inequality signs carefully.
+8. Mark cancellations and the boundary conditions responsible for them.
+9. Track constants and their dependence on mesh size, timestep, parameters, and
    solution norms.
-9. State where Young, Hölder, Cauchy--Schwarz, Poincaré, Korn, inverse,
+10. State where Young, Hölder, Cauchy--Schwarz, Poincaré, Korn, inverse,
    interpolation, or discrete Grönwall inequalities enter.
-10. Verify that terms can be absorbed under the stated restrictions.
-11. Restate the conclusion in the requested norm and identify any unresolved
+11. Verify that terms can be absorbed under the stated restrictions.
+12. Restate the conclusion in the requested norm and identify any unresolved
     formal step.
 
 For energy laws, define the energy and dissipation first, then derive

@@ -97,6 +97,14 @@ it is known sufficient or merely a candidate condition.
 - Define each variable, function, operator, space, norm, index, and parameter
   when it first appears. Include domains, codomains, and dependencies whenever
   they matter.
+- Minimize notation. Do not introduce a new symbol merely to rename one
+  application of a standard operator. Write
+  \(\nabla_\theta\mathbf w_\theta(\boldsymbol\xi)\), \(\Delta u\), and
+  \(\nabla\!\cdot u\) directly instead of defining aliases for them. Introduce
+  shorthand only for a long, compound, or nested expression whose repeated use
+  would otherwise impede the derivation. A genuine additional unknown or
+  independently meaningful model quantity is not a shorthand alias, but state
+  that role explicitly.
 - Label every equation that defines a symbol. When that symbol is later
   reintroduced in prose or at the start of a new derivation block, cite its
   defining equation explicitly, for example, “the discrete energy \(E^n\)

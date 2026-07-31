@@ -7,6 +7,7 @@ formal manipulations is not automatically a proof.
 ## Contents
 
 - Statement and notation contract
+- Notation economy
 - Definition-to-equation traceability
 - Mandatory proof-status decision
 - Step-by-step proof protocol
@@ -37,6 +38,44 @@ Before the argument:
 
 Do not rely on a notation table to excuse an undefined first occurrence. A
 notation table may summarize definitions after they have appeared in the text.
+
+## Enforce Notation Economy
+
+Prefer the original mathematical expression until a new symbol clearly reduces
+the reader's workload. Do not introduce an alias solely because an expression
+may be differentiated, estimated, or used more than once.
+
+Never create shorthand for a single application of a standard operator, such
+as
+
+\[
+\mathbf W_\theta(\boldsymbol\xi)
+:=\nabla_\theta\mathbf w_\theta(\boldsymbol\xi),\qquad
+L(u):=\Delta u,\qquad d(u):=\nabla\!\cdot u.
+\]
+
+Instead, write \(\nabla_\theta\mathbf w_\theta(\boldsymbol\xi)\),
+\(\Delta u\), or \(\nabla\!\cdot u\) directly. Apply the same rule to a lone
+time derivative, curl, transpose, norm, trace, projection, or other familiar
+unary operation when the full expression remains short and readable.
+
+Introduce a shorthand only when both conditions hold:
+
+1. the defining expression is genuinely long, compound, nested, or contains
+   several terms whose repetition obscures the argument; and
+2. the symbol is reused enough that it reduces total cognitive load rather
+   than creating another definition to remember.
+
+An additional unknown in a mixed formulation, a physical state variable, an
+observable, or a mathematical object with its own space, assumptions, equation,
+or estimate is not merely shorthand and may be introduced even when its
+formula is short. Explain that independent role at first use. For example, a
+flux introduced as a mixed unknown is different from renaming \(\nabla u\) in
+an otherwise primal formulation.
+
+Do not mirror every code temporary in the mathematical notation. Before adding
+a symbol, ask whether removing it makes the argument easier to read. If so,
+remove it and use the underlying expression.
 
 ## Keep Equation-Defined Symbols Traceable
 
@@ -265,6 +304,9 @@ Before delivering the answer, verify:
 - boundary terms, constants, regularity, and parameter restrictions are
   visible;
 - no formal, symbolic, or numerical check is mislabeled as proof;
+- every shorthand symbol represents a genuinely long or compound expression
+  whose reuse justifies the added notation; no alias merely renames one
+  standard operator application;
 - every equation-defined symbol is labeled and later prose or derivation blocks
   point back to its defining equation;
 - all citations are real, relevant, and sufficiently precise;
