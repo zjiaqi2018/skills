@@ -77,15 +77,14 @@ Choose a stability concept appropriate to the problem:
 Show the norm, energy, or amplification measure. Distinguish conditional from
 unconditional stability and state CFL, timestep, mesh, or parameter
 restrictions. Define the perturbation or data class against which stability is
-measured. Derive the bound step by step, name each inequality, track constant
-dependencies, and cite the precise stability theorem or inequality variant
-when one is invoked.
+measured. Follow the derivation, constant-tracking, theorem-mapping, and
+citation protocol in `rigor-and-citations.md`.
 
 If the estimate does not close under the original assumptions, state
-`Proof status: FAILED`; display the uncontrolled term and list the missing
-coercivity, sign, regularity, boundary, timestep, mesh, or parameter condition.
-If a restriction closes it, do not claim unconditional stability: state that
-the original claim failed and give the resulting conditional theorem.
+the applicable failed status from that protocol. Display the uncontrolled term
+and the missing coercivity, sign, regularity, boundary, timestep, mesh, or
+parameter condition. If a restriction closes the estimate, state only the
+resulting conditional theorem.
 
 ## Establish Convergence
 
