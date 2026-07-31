@@ -17,11 +17,36 @@ Before arguing:
    distributionally, or in expectation.
 5. Label every equation defining a symbol, functional, sequence, operator,
    residual, norm, energy, or auxiliary quantity.
+6. Check that each symbol has exactly one meaning and each object assigned
+   notation has one canonical symbol within the declared scope.
 
 A later notation table may summarize definitions but cannot replace first-use
 definitions.
 
-## Minimize and Trace Notation
+## Keep Notation Unique, Minimal, and Traceable
+
+Treat the notation ledger as a two-way uniqueness check:
+
+- one symbol maps to one mathematical object and meaning;
+- one object that is assigned notation has one canonical symbol, not several
+  aliases; an inline expression need not receive a name;
+- one equation is the canonical definition of an equation-defined object.
+
+Do not use the same symbol for, for example, an exact solution and its discrete
+approximation, a dimensional and nondimensional variable, or old and updated
+iterates. Use distinguishable notation such as \(u\), \(u_h\), and \(u_h^n\),
+and state each relationship. If an object is changed, restricted, or
+specialized, assign new notation unless the scope makes the restriction
+formally explicit. A later equivalent formula is an identity or
+characterization, not a second definition with `:=`.
+
+Locally bound dummy variables or indices may be reused in disjoint expressions
+only when their scopes are unmistakable. Other reuse requires an explicit scope
+reset, such as a separate self-contained example, with no cross-reference that
+could create ambiguity. Standard overloaded norms or inner products are
+acceptable only when their space is unmistakable; otherwise add a space
+subscript. Never overload a symbol for unrelated roles or introduce a synonym
+merely for stylistic variation.
 
 Do not create shorthand for one standard operator application:
 
@@ -50,7 +75,7 @@ When a defined symbol reappears in prose or begins a new derivation block,
 write, for example, “\(E^n\), defined in equation (7).” At the start of a
 contiguous calculation, cite all definitions it uses; do not repeat citations
 on every algebraic line. Cite again after intervening material or ambiguity.
-Never reuse a symbol silently for a changed definition.
+Never reuse a symbol for a changed definition.
 
 ## Prove Step by Step
 
@@ -156,6 +181,7 @@ For every status containing `FAILED`, provide a failure ledger:
 Before delivery, verify:
 
 - all symbols have first-use definitions;
+- every assigned symbol/object pair passes the two-way uniqueness check;
 - every shorthand passes the long/compound-and-reused test;
 - equation-defined symbols are labeled and cross-referenced;
 - claim, hypotheses, norm, and conclusion match;

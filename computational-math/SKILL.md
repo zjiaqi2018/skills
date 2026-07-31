@@ -52,6 +52,10 @@ For every proof or numerical/stability/convergence argument, obey
 
 - Define each symbol at first use, including domains, codomains, dependencies,
   spaces, indices, and assumptions when relevant.
+- Keep definitions unique within their declared scope: one symbol denotes one
+  object, and every object assigned notation has one canonical symbol. Inline
+  expressions need not be named. Define a symbol once; give exact, discrete,
+  updated, restricted, or nondimensional variants visibly distinct notation.
 - Label every equation that defines a symbol. When reintroducing that symbol in
   prose or a new derivation block, cite its defining equation. One citation at
   the start of a contiguous calculation is enough.

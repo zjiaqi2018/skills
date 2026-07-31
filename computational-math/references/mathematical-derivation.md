@@ -23,6 +23,8 @@ Before deriving, record:
 - unknown fields, scalar/vector/tensor type, and function spaces;
 - parameters, signs, dimensions, admissible ranges, and limiting regimes;
 - the equation number or label defining each equation-defined symbol;
+- a unique canonical symbol for each object assigned notation and a unique
+  meaning for each symbol within scope;
 - only notation that represents an independent quantity or compresses a
   genuinely long, compound expression;
 - initial, essential, natural, periodic, interface, and far-field conditions;
