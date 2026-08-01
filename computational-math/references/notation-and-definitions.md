@@ -4,6 +4,29 @@ Use this reference before drafting any answer that introduces mathematical
 notation, defines an object by equation, or contains multiple displayed
 equations.
 
+## Choose the Output Mode
+
+Use Unicode-screen mode for chat, CLI, and other direct responses unless the
+user explicitly requests TeX/LaTeX. Use TeX mode when writing a `.tex` file or
+when the user explicitly asks for TeX source. Do not mix the modes unless the
+target format requires it.
+
+In Unicode-screen mode:
+
+- print mathematical glyphs directly, such as `α`, `θ`, `φ`, `∇`, `Δ`, `∂`, `∫`, `∑`,
+  `√`, `≤`, `≥`, `≠`, `→`, `∞`, `ℝ`, and `ℂ`;
+- never emit TeX math delimiters or commands such as dollar-delimited math,
+  `\(...)`, `\[...]`, `\phi`, `\frac`, `\mathbf`, `\begin`, or `\tag`;
+- use readable plain notation such as `w_θ(ξ)`, `∂u/∂t`, `‖u‖`, `Aᵀ`, and
+  `(a + b)/(c + d)`; retain parentheses whenever a linearized fraction could
+  be ambiguous;
+- put `(1)`, `(2)`, and so on at the ends of numbered equation lines. Use a
+  plain-text block only when it materially improves multiline alignment.
+
+In TeX mode, emit valid TeX syntax and use `\label{...}` with `\eqref{...}`
+according to the target file's conventions. These TeX instructions do not
+authorize TeX source in ordinary screen output.
+
 ## Admit Only Necessary Symbols
 
 Introduce a symbol only for:
@@ -30,25 +53,23 @@ Within a declared scope:
 
 Any inline or displayed equality that introduces a symbol is a defining
 equation. Move an inline definition used later into a numbered display. Give
-each equation-defined object exactly one canonical `\tag{...}` in chat/Markdown
-or `\label{...}` in LaTeX. Treat later equivalent formulas as identities, not
-second definitions with `:=`.
+each equation-defined object exactly one canonical number in Unicode-screen
+mode or one canonical `\label{...}` in TeX mode. Treat later equivalent
+formulas as identities, not second definitions with `:=`.
 
 Number any displayed equality that establishes notation, including a
 component/index convention such as
-\([\nabla_\theta w_\theta(\xi)]_{ia}
-=\partial w_{\theta,i}(\xi)/\partial\theta_a\). An operator application need
-not receive an alias, but its displayed component convention still needs an
-equation label and later-block references.
+`[∇_θ w(θ; ξ)]ᵢₐ = ∂w_i(θ; ξ)/∂θₐ`. An operator application need not
+receive an alias, but its displayed component convention still needs an
+equation number and later-block references.
 
-Use this pattern:
+Use this Unicode-screen pattern:
 
-\[
-I(a):=\int_{-\infty}^{\infty}e^{-ax^2}\,dx .
-\tag{1}
-\]
+```text
+I(a) := ∫ exp(−a x²) dx over x ∈ (−∞, ∞).    (1)
+```
 
-At a later block, write “using \(I(a)\) defined in equation (1).”
+At a later block, write “using `I(a)` defined in equation (1).”
 
 ## Keep Definitions Traceable
 

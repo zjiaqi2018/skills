@@ -45,6 +45,9 @@ class SkillIntegrityTests(unittest.TestCase):
         self.assertIn("do not name a short residual", text)
         self.assertIn("Do not rely on proximity", text)
         self.assertIn("Provisional target", text)
+        self.assertIn("For chat/CLI output, use Unicode math symbols", text)
+        self.assertIn("Use TeX only when explicitly requested", text)
+        self.assertNotIn(r"\(\nabla", text)
 
     def test_rigor_contract_keeps_exact_statuses(self) -> None:
         text = (SKILL_DIR / "references" / "rigor-and-citations.md").read_text(
@@ -70,10 +73,27 @@ class SkillIntegrityTests(unittest.TestCase):
         self.assertIn("component/index convention", text)
         self.assertIn("missing a defining-equation label", text)
         self.assertRegex(text, r"missing a\s+required later reference")
+        self.assertIn("Use Unicode-screen mode for chat, CLI", text)
+        self.assertIn("φ", text)
+        self.assertIn("∫ exp(−a x²) dx over x ∈ (−∞, ∞)", text)
+        self.assertRegex(text, r"These TeX instructions do not\s+authorize")
 
     def test_interface_prompt_invokes_skill(self) -> None:
         text = (SKILL_DIR / "agents" / "openai.yaml").read_text(encoding="utf-8")
         self.assertIn("$computational-math", text)
+        self.assertIn("Unicode math on screen", text)
+
+    def test_regular_instructions_do_not_teach_tex_screen_math(self) -> None:
+        paths = [SKILL_DIR / "SKILL.md"]
+        paths.extend(
+            path
+            for path in (SKILL_DIR / "references").glob("*.md")
+            if path.name != "notation-and-definitions.md"
+        )
+        for path in paths:
+            text = path.read_text(encoding="utf-8")
+            for forbidden in (r"\(", r"\[", r"\phi", r"\frac", r"\begin{"):
+                self.assertNotIn(forbidden, text, f"{path.name}: {forbidden}")
 
     def test_all_helpers_expose_help(self) -> None:
         for name in (

@@ -1,4 +1,4 @@
 interface:
   display_name: "Computational Math & CFD"
   short_description: "Rigorous math, numerical analysis, and verified CFD"
-  default_prompt: "Use $computational-math to solve or derive this rigorously, verify every claim, and implement a checked solver when needed."
+  default_prompt: "Use $computational-math to solve this rigorously with readable Unicode math on screen, verified claims, and a checked solver when needed."

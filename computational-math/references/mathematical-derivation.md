@@ -85,16 +85,12 @@ and failure protocols in `rigor-and-citations.md`. In an estimate, additionally:
 - verify every absorption under its stated restriction;
 - conclude in the requested norm and expose any unresolved formal step.
 
-For energy laws, define the energy and dissipation first, then derive
-
-\[
-E^{n+1}-E^n + \Delta t\,D^{n+1} = R^{n+1}
-\]
-
-or the appropriate continuous analogue. Identify whether the remainder is zero,
-nonpositive, higher order, or controlled only under a timestep/parameter
-condition. Do not call a method unconditionally energy stable when the estimate
-contains an unacknowledged restriction.
+For energy laws, define the energy and dissipation first, then derive a balance
+such as `Eⁿ⁺¹ − Eⁿ + Δt Dⁿ⁺¹ = Rⁿ⁺¹` or the appropriate continuous
+analogue. Identify whether the remainder is zero, nonpositive, higher order, or
+controlled only under a timestep/parameter condition. Do not call a method
+unconditionally energy stable when the estimate contains an unacknowledged
+restriction.
 
 ## Derive a Discrete Method
 

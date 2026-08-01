@@ -5,9 +5,9 @@ description: Solve and rigorously analyze mathematical problems; implement and v
 
 # Computational Math
 
-Produce auditable mathematics and scientific software. Keep derivation,
-discretization, algebraic solution, code verification, solution verification,
-and experimental validation distinct.
+Produce auditable mathematics and software. Distinguish derivation,
+discretization, algebraic solution, code/solution verification, and
+experimental validation.
 
 ## Route Before Reasoning
 
@@ -26,7 +26,7 @@ Read the smallest applicable set:
 Also read `references/rigor-and-citations.md` for every proof, multi-step
 mathematical derivation, theorem-based claim, or numerical
 stability/convergence/error argument, including any claimed theoretical order
-or guarantee. If a necessary source cannot be inspected, then read
+or guarantee. If a necessary source cannot be inspected, read
 `references/reference-acquisition.md`; do not preload it.
 
 Read `references/notation-and-definitions.md` before drafting any answer that
@@ -40,36 +40,38 @@ CFD verification.
 ## Execute an Evidence-First Workflow
 
 1. State the target claim or quantity and its scope.
-2. Record variables, domains, equations, data, constraints, units, parameter
-   ranges, regularity, and the target norm or accuracy.
+2. Record variables, domains, equations, data, constraints, units, ranges,
+   regularity, and target norm or accuracy.
 3. Ask when missing information would materially change the result; otherwise
    state a conservative assumption.
-4. Derive before coding. Expose boundary terms, signs, linearizations, and
+4. Derive before coding; expose boundary terms, signs, linearizations, and
    discrete operators.
 5. Record inputs, versions, precision, tolerances, and reproducible commands.
-6. Verify independently by substitution, residuals, invariants, limiting
+6. Verify by substitution, residuals, invariants, limiting
    cases, manufactured solutions, or refinement studies as appropriate.
 7. Separate proved facts, computed evidence, assumptions, and limitations.
 
 ## Enforce the Output Gates
 
+For chat/CLI output, use Unicode math symbols and plain equation numbers; emit
+no TeX commands or delimiters. Use TeX only when explicitly requested or
+writing a `.tex` file. Follow the notation reference's two output modes.
+
 Apply the necessity, uniqueness, definition-label, and cross-reference audit in
 `references/notation-and-definitions.md`. Do not deliver with an unused,
 undefined, overloaded, multiply defined, unnumbered, or untraceable symbol.
-Mechanically scan every displayed equality for a notation or component
-convention that still lacks a number.
+Scan every displayed equality for an unnumbered notation or component
+convention.
 
-Keep standard operator applications inline. Write
-\(\nabla_\theta w_\theta(\xi)\), \(\Delta_\theta w_i\), and
-\(\nabla\!\cdot u\) directly; never rename them as \(W_\theta\),
-\(D_\theta w\), \(L(u)\), or similar. Likewise, do not name a short residual
-such as \(w_\theta(\xi)-y\) solely to shorten a derivation. Require a new symbol
-to have an independent role or to compress a genuinely long repeated
-expression.
+Keep standard operator applications inline. Write `∇_θ w_θ(ξ)`, `Δ_θ w_i`,
+and `∇·u` directly; never rename them as `W_θ`, `D_θ w`, `L(u)`, or
+similar. Likewise, do not name a short residual such as `w_θ(ξ) − y` solely
+to shorten a derivation. Require a new symbol to have an independent role or to
+compress a genuinely long repeated expression.
 
-Before each new calculation block containing an equation-defined symbol, cite
-its definition explicitly—for example, “using \(I(a)\) defined in equation
-(1).” This includes the first formula after prose, a heading, case split, proof
+Before each calculation block containing an equation-defined symbol, cite its
+definition—for example, “using `I(a)` defined in equation (1).”
+This includes the first formula after prose, a heading, case split, proof
 step, or displayed result. Do not rely on proximity or “then.”
 
 Never call a convergence order “usual,” “expected,” or “theoretical” without an

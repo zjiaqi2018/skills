@@ -48,10 +48,10 @@ State which layer dominates the requested result. Do not tighten a linear
 solver far below the discretization error without a reason.
 
 For a curved or nonpolygonal physical domain approximated by a mesh domain
-\(\Omega_h\), define both domains and the map or lift between them. Track
+`Ω_h`, define both domains and the map or lift between them. Track
 geometry order, transformed norms, boundary-data approximation, normals, and
 variational-crime terms. Do not transfer an optimal estimate proved on an exact
-polygonal/polyhedral domain to \(\Omega_h\) without the needed geometry
+polygonal/polyhedral domain to `Ω_h` without the needed geometry
 approximation theorem.
 
 ## Establish Consistency
@@ -100,7 +100,7 @@ retain an unconditional claim.
   regime.
 
 Run `../scripts/convergence_rates.py` on refinement data and inspect both
-pairwise orders, the fitted slope, and its \(R^2\). The helper rejects repeated
+pairwise orders, the fitted slope, and its `R²`. The helper rejects repeated
 or nonmonotone refinement scales; do not reorder questionable data silently.
 Explain poor fit, nonmonotone errors, or pre-asymptotic behavior instead of
 averaging it away.

@@ -37,9 +37,9 @@ backend and preconditioner capabilities of the project.
 
 ## Distinguish Error Measures
 
-For \(Ax=b\), report:
+For `Ax = b`, report:
 
-- absolute residual \(\|b-Ax\|\);
+- absolute residual `‖b − Ax‖`;
 - relative or appropriately scaled residual;
 - backward error when relevant;
 - forward error only when a reference or condition estimate supports it.
