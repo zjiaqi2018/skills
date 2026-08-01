@@ -32,7 +32,7 @@ def run_script(name: str, *arguments: str) -> subprocess.CompletedProcess[str]:
 class SkillIntegrityTests(unittest.TestCase):
     def test_main_prompt_stays_lean_and_routes_to_existing_files(self) -> None:
         text = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
-        self.assertLessEqual(len(text.split()), 800)
+        self.assertLessEqual(len(text.split()), 775)
         referenced = set(
             re.findall(r"`(references/[^`]+\.md|scripts/[^`]+\.py)`", text)
         )
@@ -45,8 +45,8 @@ class SkillIntegrityTests(unittest.TestCase):
         self.assertIn("do not name a short residual", text)
         self.assertIn("Do not rely on proximity", text)
         self.assertIn("Provisional target", text)
-        self.assertIn("For chat/CLI output, use Unicode math symbols", text)
-        self.assertIn("Use TeX only when explicitly requested", text)
+        self.assertIn("Default screen output to Unicode math", text)
+        self.assertIn("Use TeX only on request", text)
         self.assertNotIn(r"\(\nabla", text)
 
     def test_rigor_contract_keeps_exact_statuses(self) -> None:
@@ -68,15 +68,20 @@ class SkillIntegrityTests(unittest.TestCase):
         text = (SKILL_DIR / "references" / "notation-and-definitions.md").read_text(
             encoding="utf-8"
         )
-        self.assertIn("every object assigned notation one canonical symbol", text)
+        self.assertLessEqual(len(text.split()), 550)
+        self.assertRegex(text, r"every object assigned\s+notation one canonical symbol")
         self.assertIn("Any inline or displayed equality", text)
         self.assertIn("component/index convention", text)
         self.assertIn("missing a defining-equation label", text)
-        self.assertRegex(text, r"missing a\s+required later reference")
-        self.assertIn("Use Unicode-screen mode for chat, CLI", text)
+        self.assertIn("required later reference", text)
+        self.assertIn(
+            "Default chat, CLI, and direct responses to Unicode-screen mode", text
+        )
         self.assertIn("φ", text)
-        self.assertIn("∫ exp(−a x²) dx over x ∈ (−∞, ∞)", text)
-        self.assertRegex(text, r"These TeX instructions do not\s+authorize")
+        self.assertIn("x ∈ ℝⁿ ∖ {0}", text)
+        self.assertIn("I(φ) := ∫₀¹ exp(−φx²) dx", text)
+        self.assertIn("permission for screen TeX", text)
+        self.assertRegex(text, r"Keep program\s+identifiers and file syntax valid")
 
     def test_interface_prompt_invokes_skill(self) -> None:
         text = (SKILL_DIR / "agents" / "openai.yaml").read_text(encoding="utf-8")

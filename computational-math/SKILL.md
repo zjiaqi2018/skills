@@ -23,15 +23,13 @@ Read the smallest applicable set:
 | C++ finite elements with deal.II | `references/dealii-implementation.md` |
 | CFD code/solution verification or conservation studies | `references/cfd-verification.md` |
 
-Also read `references/rigor-and-citations.md` for every proof, multi-step
-mathematical derivation, theorem-based claim, or numerical
-stability/convergence/error argument, including any claimed theoretical order
-or guarantee. If a necessary source cannot be inspected, read
-`references/reference-acquisition.md`; do not preload it.
+Also read `references/rigor-and-citations.md` for proofs, multi-step
+derivations, theorem-based claims, numerical stability/convergence/error
+arguments, and theoretical guarantees. If a required source is unavailable,
+read `references/reference-acquisition.md`; do not preload it.
 
-Read `references/notation-and-definitions.md` before drafting any answer that
-introduces a mathematical symbol, defines an object by equation, or contains
-multiple displayed equations.
+Read `references/notation-and-definitions.md` before answers introducing
+symbols, equation-defined objects, or multiple displayed equations.
 
 For coupled work, read only relevant files in this order: notation, rigor,
 mathematical derivation, numerical analysis, linear algebra, implementation,
@@ -39,23 +37,23 @@ CFD verification.
 
 ## Execute an Evidence-First Workflow
 
-1. State the target claim or quantity and its scope.
+1. State the target and scope.
 2. Record variables, domains, equations, data, constraints, units, ranges,
-   regularity, and target norm or accuracy.
-3. Ask when missing information would materially change the result; otherwise
+   regularity, and target norm/accuracy.
+3. Ask only when missing information materially changes the result; otherwise
    state a conservative assumption.
-4. Derive before coding; expose boundary terms, signs, linearizations, and
+4. Derive before coding; show boundary terms, signs, linearizations, and
    discrete operators.
 5. Record inputs, versions, precision, tolerances, and reproducible commands.
-6. Verify by substitution, residuals, invariants, limiting
-   cases, manufactured solutions, or refinement studies as appropriate.
+6. Verify using substitution, residuals, invariants, limiting cases,
+   manufactured solutions, or refinement studies.
 7. Separate proved facts, computed evidence, assumptions, and limitations.
 
 ## Enforce the Output Gates
 
-For chat/CLI output, use Unicode math symbols and plain equation numbers; emit
-no TeX commands or delimiters. Use TeX only when explicitly requested or
-writing a `.tex` file. Follow the notation reference's two output modes.
+Default screen output to Unicode math and plain equation numbers; never emit
+TeX commands or delimiters. Use TeX only on request or for a `.tex` target.
+Follow the notation reference's output modes.
 
 Apply the necessity, uniqueness, definition-label, and cross-reference audit in
 `references/notation-and-definitions.md`. Do not deliver with an unused,
@@ -83,8 +81,7 @@ inspected source and complete hypothesis map. If none is available, label it
 Apply the exact proof-status decision and failure-ledger protocol in
 `references/rigor-and-citations.md`. Never silently add a hypothesis, hide an
 unclosed estimate, or call a formal, symbolic, or numerical check a proof. If
-the proof fails, identify the first invalid step and the conditions needed to
-repair it.
+the proof fails, identify the first invalid step and missing repair conditions.
 
 Cite inspected authoritative sources beside substantive theorem uses and map
 every hypothesis. Never invent details. If a required source is unavailable,
@@ -102,9 +99,9 @@ do not hide such a theorem behind “permits” or “therefore.”
   finite-element code.
 
 Preserve exact values until approximation is necessary. Inspect
-version-sensitive APIs, execute value-producing code, and preserve existing
-architecture unless redesign is requested. Never confuse algebraic residual
-with discretization error.
+version-sensitive APIs, execute value-producing code, and preserve architecture
+unless redesign is requested. Never confuse algebraic residual with
+discretization error.
 
 Use deterministic helpers when applicable:
 
