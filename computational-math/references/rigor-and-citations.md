@@ -1,132 +1,83 @@
 # Rigor and Citations
 
-Use this reference for every proof, multi-step mathematical derivation,
-theorem-based claim, numerical stability/convergence argument, or error
-estimate.
+Use for requested proofs, substantial derivations, or theoretical stability,
+convergence, and error guarantees. Scale exposition to the claim; an empirical
+rate calculation does not need a theorem report.
 
-## Contents
+## Establish the Claim
 
-- Statement contract
-- Notation contract
-- Stepwise proof protocol
-- Theorem and citation protocol
-- Proof-status decision
-- Final audit
+State the conclusion and its quantifiers, domain, and norm or topology. Include
+the assumptions that matter: coefficient and parameter bounds, initial and
+boundary compatibility, regularity, discretization, and parameter regimes.
+Distinguish pointwise, almost-everywhere, weak, distributional, and probabilistic
+statements when relevant.
 
-## Establish the Statement Contract
+Use [notation-and-definitions](notation-and-definitions.md) when notation is
+substantial. Keep assumptions visible where used. A convenient extra
+hypothesis gives a conditional result, not a proof of the original statement.
 
-Before arguing:
+## Close the Argument
 
-1. State the claim with explicit quantifiers and conclusion.
-2. List domains, coefficient/parameter bounds, initial and boundary
-   compatibility, regularity, discretization assumptions, and the norm or
-   topology of the result.
-3. Define each symbol at first use, including relevant domain, codomain,
-   dependence, space, index set, and convention.
-4. Say whether statements hold pointwise, almost everywhere, weakly,
-   distributionally, or in expectation.
-5. Label every equation defining a symbol, operator, functional, sequence,
-   residual, norm, energy, or auxiliary quantity.
+- Use lemmas when they clarify distinct dependencies, not for every algebraic
+  step. Connect each intermediate result to the requested conclusion.
+- Show consequential boundary, interface, and remainder terms before cancelling
+  them; identify the condition behind each cancellation.
+- Track constant dependence on mesh size, timestep, final time, parameters,
+  and solution norms when making uniform estimates.
+- Justify inequalities, absorption, differentiation, integration by parts,
+  traces, compactness, and limit passages. For a substantive interchange of
+  limits, derivatives, or integrals, state the relevant result and exhibit its
+  hypotheses, such as an integrable dominating function.
+- Label an argument formal if an existence, regularity, density, or limiting
+  step is still needed. Symbolic simplification and numerical samples alone
+  do not settle those steps.
 
-A notation table may summarize definitions but never replace their first
-occurrences.
+## Use Theorems and Sources Precisely
 
-## Enforce the Notation Contract
+For a substantive theorem, state the version needed, map its objects to the
+problem, verify its hypotheses, and apply its conclusion with all restrictions.
+Be explicit about variant-sensitive results such as Lax–Milgram, Babuška–Brezzi,
+Céa, Lax–Richtmyer, Grönwall, and compactness theorems.
 
-Read `notation-and-definitions.md` before drafting. Its symbol-admission,
-unique-definition, equation-label, cross-reference, and pre-delivery audits are
-mandatory. A proof with a failed notation audit cannot receive
-`Proof status: PROVED`.
+A self-contained elementary proof or directly derived estimate needs no
+external citation. For specialized results, uncertain statements, precise
+attribution, or requested references, inspect an authoritative source. Use
+relevant supplied files, project bibliographies, and installed documentation;
+search primary papers or official documentation when needed. Verify APIs
+against the project's actual version.
 
-## Prove Step by Step
+Cite only details actually verified: author, title, edition/year, and the
+inspected theorem, section, page, DOI, or URL as available. A search snippet or
+remembered theorem number does not verify a source. Place citations beside the
+claims they support and disclose mismatches between the source and the current
+hypotheses.
 
-1. Split logically distinct steps into lemmas.
-2. State the operation at each step and the hypothesis, definition, identity,
-   prior lemma, or theorem that makes it legal.
-3. Display boundary, interface, and remainder terms before simplifying them;
-   identify each cancellation.
-4. Name inequalities, verify their hypotheses, and track every constant's
-   dependencies and independence.
-5. Justify differentiation, integration by parts, compactness, limits,
-   nonlinear passages, and exchanges of limits/integrals in the required
-   topology. Name and cite the theorem that authorizes each non-elementary
-   interchange; “absolute convergence permits” is not a theorem map.
-6. Close every lemma and explicitly connect the lemmas to the quantified
-   conclusion.
+If an essential result cannot be inspected or established independently, use
+[reference acquisition](reference-acquisition.md). An unavailable citation does
+not make a self-contained proof false. If validity depends on an unverified
+theorem variant, identify that dependency and keep the conclusion conditional.
 
-Label an argument `formal` when an existence, regularity, density, trace,
-compactness, or limiting step is missing. A formal calculation, partial
-estimate, computer-algebra check, or numerical experiment is not a proof.
+## Report What Was Established
 
-## Map Theorems and Verify Citations
+For a requested proof or guarantee, clearly distinguish:
 
-For each substantive theorem:
+| Outcome | Meaning |
+|---|---|
+| Proved | The argument closes under the stated assumptions. |
+| Proved under additional conditions | State the added conditions and the corrected claim separately. |
+| Incomplete | Identify the first unclosed step; failure to find a proof is not a counterexample. |
+| Disproved | Give a counterexample satisfying the assumptions and violating the conclusion. |
 
-1. state the exact version and cite an inspected source beside its use;
-2. map abstract objects to the current notation;
-3. verify every hypothesis using stated assumptions or labeled estimates;
-4. state the conclusion in current notation and every restriction it adds.
+Plain prose is sufficient unless the user requests a formal status report.
+If correcting a disproved statement, report both its counterexample and the
+separately proved correction. Do not collapse them into one ambiguous status.
 
-Do not invoke Lax--Milgram, Babuška--Brezzi, Céa, Lax--Richtmyer, Banach
-fixed-point, Grönwall, or compactness results by name alone; variants differ.
+When an argument does not close, explain the unsupported conclusion, the first
+invalid or unjustified step, and the strongest result obtained. Identify repair
+conditions as necessary, known sufficient, or merely candidates; propose the
+smallest useful next step. Announce a known gap early instead of presenting a
+long calculation as an unconditional proof.
 
-Prefer primary sources, authoritative monographs or peer-reviewed papers, and
-official software documentation. Report only metadata verified from the source:
-author, title, edition/journal, year, and an inspected theorem/section/page or
-DOI/URL. Never fabricate precision from memory or treat a search snippet as
-verification.
-
-Search user-provided files, the project bibliography, and local documentation
-first; otherwise inspect the primary paper, publisher record, official
-preprint, or official documentation. Verify both bibliographic metadata and the
-theorem variant. If access remains blocked, use
-`reference-acquisition.md` and ask the user for the smallest specific source
-set needed.
-
-## Decide Proof Status
-
-End every requested proof, theorem-level derivation, stability/convergence
-analysis, or error estimate with exactly one:
-
-- `Proof status: PROVED`
-- `Proof status: FAILED`
-- `Proof status: FAILED — claim disproved`
-- `Proof status: FAILED AS STATED; PROVED UNDER ADDITIONAL CONDITIONS`
-
-Use `PROVED` only when definitions, theorem hypotheses, regularity, boundary
-terms, estimates, limits, and citations close under the stated assumptions.
-Use plain `FAILED` for an unclosed argument or missing hypothesis,
-`FAILED — claim disproved` for a counterexample, and the conditional status
-when added assumptions close a proof that fails as stated. Announce a known
-failure near the beginning and repeat the exact status at the end.
-
-If a counterexample disproves the original statement and a corrected theorem is
-also proved, use the conditional status and include the counterexample. Reserve
-`FAILED — claim disproved` for answers that do not prove a corrected theorem.
-
-Render the selected status verbatim on its own plain line, with no bold,
-italics, bullet marker, or terminal punctuation.
-
-For every failed status, report:
-
-1. the unproved conclusion;
-2. the first failed or unjustified step;
-3. every missing condition, where it is needed, and whether it is necessary,
-   known sufficient, or only a candidate;
-4. the strongest result established;
-5. the smallest next action that could close or disprove the gap.
-
-Never silently repair the statement or replace failure with “probably true,”
-“appears stable,” “standard,” or “routine.”
-
-## Run the Final Audit
-
-Before delivery, verify:
-
-- the complete audit in `notation-and-definitions.md`;
-- matching claim, hypotheses, norm, and conclusion;
-- complete theorem-hypothesis maps and verified citations;
-- visible signs, boundary terms, constants, regularity, and restrictions;
-- no formal, symbolic, or numerical evidence mislabeled as proof.
-
-If any check fails, do not emit `Proof status: PROVED`.
+Before delivery, match the final claim to the hypotheses, norm, constant
+dependencies, boundary terms, and justified limiting steps. Fix notation issues
+separately from evaluating logical validity.

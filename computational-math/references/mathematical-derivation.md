@@ -3,8 +3,9 @@
 Use this reference for model construction, weak formulations, mathematical
 estimates, nondimensionalization, and proof-oriented work.
 
-Also read `rigor-and-citations.md`. Its first-use definition, theorem-hypothesis
-mapping, step-by-step proof, and source-verification requirements are mandatory.
+Use [rigor-and-citations](rigor-and-citations.md) for proofs or theoretical
+guarantees. For a local model or code change, derive and check the affected
+terms without rebuilding an unrelated full proof.
 
 ## Contents
 
@@ -22,11 +23,10 @@ Before deriving, record:
 - independent variables and their domains;
 - unknown fields, scalar/vector/tensor type, and function spaces;
 - parameters, signs, dimensions, admissible ranges, and limiting regimes;
-- the equation number or label defining each equation-defined symbol;
+- labels for reused defining equations and important results;
 - a unique canonical symbol for each object assigned notation and a unique
   meaning for each symbol within scope;
-- only notation that represents an independent quantity or compresses a
-  genuinely long, compound expression;
+- notation that represents an independent quantity or makes reuse clearer;
 - initial, essential, natural, periodic, interface, and far-field conditions;
 - regularity needed for differentiation, integration by parts, traces, or
   compactness;
@@ -60,7 +60,7 @@ created or destroyed.
 2. Choose trial and test spaces, including essential boundary restrictions.
 3. Multiply by test functions and integrate over the domain.
 4. Apply integration by parts one derivative at a time.
-5. display every boundary and interface term before applying conditions.
+5. Display every boundary and interface term before applying conditions.
 6. Check tensor contractions, normals, and sign conventions.
 7. Identify bilinear, semilinear, nonlinear, and forcing forms.
 8. State continuity, coercivity, inf-sup, monotonicity, or compactness
@@ -72,8 +72,8 @@ formulations, state the block ordering and the role of every auxiliary variable.
 
 ## Construct Estimates and Proofs
 
-Follow the proof, notation, equation-traceability, theorem-mapping, citation,
-and failure protocols in `rigor-and-citations.md`. In an estimate, additionally:
+Use the claim and theorem checks in
+[rigor-and-citations](rigor-and-citations.md). In an estimate, additionally:
 
 - identify the test function or multiplier;
 - preserve equality versus inequality and mark the boundary condition behind

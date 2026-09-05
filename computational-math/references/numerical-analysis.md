@@ -3,9 +3,9 @@
 Use this reference to design or analyze discretizations for algebraic systems,
 ODEs, PDEs, integral equations, and coupled multiphysics problems.
 
-Also read `rigor-and-citations.md` for every consistency, stability,
-convergence, or error argument. Define all objects at first use, derive claims
-step by step, verify theorem hypotheses, and cite the exact result used.
+Use [rigor-and-citations](rigor-and-citations.md) for theoretical consistency,
+stability, convergence, or error guarantees. Empirical diagnostics need clear
+definitions, reproducible data, and interpretation proportional to the evidence.
 
 ## Contents
 
@@ -78,19 +78,18 @@ Show the norm, energy, or amplification measure. Distinguish conditional from
 unconditional stability and state CFL, timestep, mesh, or parameter
 restrictions. Define the perturbation or data class against which stability is
 measured. Follow the derivation, constant-tracking, theorem-mapping, and
-citation protocol in `rigor-and-citations.md`.
+citation guidance in [rigor-and-citations](rigor-and-citations.md).
 
-If the estimate does not close under the original assumptions, state
-the applicable failed status from that protocol. Display the uncontrolled term
-and the missing coercivity, sign, regularity, boundary, timestep, mesh, or
-parameter condition. If an added restriction closes the estimate, use the
-conditional proof status and state only a conditional stability theorem; never
-retain an unconditional claim.
+If the estimate does not close under the original assumptions, display the
+uncontrolled term and identify the missing coercivity, sign, regularity,
+boundary, timestep, mesh, or parameter condition. If an added restriction closes
+the estimate, state the conditional stability result explicitly; do not retain
+an unconditional claim.
 
 ## Establish Convergence
 
-- Connect consistency and stability only under the hypotheses of an applicable
-  result; cite that result and map every hypothesis before applying it.
+- Connect consistency and stability through a direct argument or an applicable
+  theorem with verified hypotheses; do not assume the implication is universal.
 - State the norm and whether the estimate is a priori, a posteriori, asymptotic,
   or empirical.
 - Track constants that deteriorate with Reynolds number, diffusion, penalty
@@ -99,11 +98,13 @@ retain an unconditional claim.
 - Do not infer formal order from two points or from data outside the asymptotic
   regime.
 
-Run `../scripts/convergence_rates.py` on refinement data and inspect both
-pairwise orders, the fitted slope, and its `R²`. The helper rejects repeated
-or nonmonotone refinement scales; do not reorder questionable data silently.
-Explain poor fit, nonmonotone errors, or pre-asymptotic behavior instead of
-averaging it away.
+Use [convergence_rates.py](../scripts/convergence_rates.py) for refinement data
+and inspect pairwise orders, the fitted slope, and its `R²`. A good fit alone
+does not establish the asymptotic regime or a theoretical guarantee. The helper
+requires positive errors and distinct monotone scales; diagnose zero errors
+separately instead of replacing them with arbitrary small values. Do not
+silently reorder questionable data. Explain poor fit, nonmonotone errors, or
+pre-asymptotic behavior instead of averaging it away.
 
 ## Choose Space and Time Discretization
 
@@ -136,7 +137,7 @@ For time integration, state:
 
 ## Verify a Numerical Method
 
-Use a hierarchy:
+Select from this hierarchy according to the changed method and claim:
 
 1. exact arithmetic or symbolic checks for local formulas;
 2. unit tests for element, stencil, flux, residual, and Jacobian terms;

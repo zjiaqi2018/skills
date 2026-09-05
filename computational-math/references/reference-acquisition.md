@@ -1,46 +1,39 @@
 # Reference Acquisition
 
-Load this file only when a proof needs a theorem statement or bibliographic
-detail that cannot be inspected through available local or authoritative
-sources.
+Use only when a source essential to the requested result or attribution remains
+unavailable after checking relevant supplied, local, and authoritative sources.
 
-## Ask the User for the Smallest Useful Source Set
+## Decide Whether User Input Is Necessary
 
-Do not request a vague library of papers. For each needed source, specify:
+- Derive the result independently when practical, or use an accessible theorem
+  whose hypotheses can be verified for this problem.
+- If only bibliographic precision is missing, omit unverified metadata and
+  disclose the limitation; do not reject a complete self-contained proof.
+- If a theorem variant is essential and remains unverified, identify the
+  dependency and state a conditional result. Continue independent calculations
+  and checks while waiting for the source.
+- Ask for a source only when it is needed to resolve that dependency or deliver
+  the requested citation. Avoid requesting a library of papers or repeated
+  confirmation of work already authorized.
 
-- verified identifying details only—author, title, edition/year, DOI, or URL;
-- the theorem, section, or claim to inspect;
-- the proof step it unlocks;
-- a clear filename;
-- the absolute destination
-  `<active-skill-directory>/references/user-provided/<filename>`.
+## Make a Specific Request
 
-Use this form:
+Identify the theorem or section needed, the step it would justify, and only
+source details already verified. Request the relevant statement and assumptions
+or a readable excerpt with surrounding definitions; a whole PDF is necessary
+only when that context cannot be supplied otherwise.
 
-```text
-I need your help obtaining a reference for [proof step].
-Source: [verified identifying details, or only the non-fabricated details known]
-Need to inspect: [theorem/result and hypotheses]
-Please save it as: [absolute skill path]/references/user-provided/[filename]
-Accepted form: searchable PDF, Markdown, or plain text.
-Tell me the filename when it is ready, and I will verify it before continuing.
-```
+Use an existing user-provided location or a suitable directory in the active
+project if a file is needed. Resolve an actual path before suggesting it; do not
+assume the installed skill directory is writable or store task sources there.
+Do not require a particular filename when an attachment or pasted excerpt is
+sufficient.
 
-Create `references/user-provided/` if absent and permitted. Ask for the source
-itself, not the user's transcription or interpretation. A subagent without a
-user channel must send the complete request to its parent agent.
+## Inspect the Supplied Material
 
-## Verify a Supplied Source
-
-After the user supplies a file:
-
-1. locate the exact file in `references/user-provided/`;
-2. inspect the theorem and nearby definitions, assumptions, and numbering;
-3. verify bibliographic metadata from the file;
-4. map every hypothesis to the current proof;
-5. cite the supplied source precisely and disclose any mismatch.
-
-An unreadable scan, isolated excerpt, or secondary quotation is insufficient
-for a precise theorem citation unless that limitation is explicit. Until the
-source and its hypotheses are checked, the proof cannot receive
-`Proof status: PROVED`.
+Read the theorem, nearby definitions, assumptions, and relevant proof context.
+Verify any metadata reported and map the hypotheses to the current argument.
+If a scan or excerpt is insufficient, identify the exact missing context.
+Disclose secondary quotations or uncertain attribution; do not invent a precise
+theorem citation. Update the conclusion only as far as the inspected material
+and the rest of the argument justify.

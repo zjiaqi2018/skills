@@ -3,7 +3,8 @@
 Use this reference for exact equations, algebra, calculus, symbolic model
 manipulation, and computer-assisted checks.
 
-Also read `notation-and-definitions.md` before a multi-equation answer.
+Use [notation-and-definitions](notation-and-definitions.md) when a derivation
+has substantial notation or equations reused across steps.
 
 ## Contents
 
@@ -60,10 +61,10 @@ algebraic roots from decimal approximations.
   partial, total, material, weak, or variational.
 - **Integrals:** check convergence, singularities, parameter ranges, and branch
   conditions; preserve unevaluated integrals when no justified closed form is
-  available. For parameter-dependent improper integrals, cite and
-  hypothesis-map every substantive result used to interchange limits,
-  differentiate under the integral, apply Fubini/Tonelli, or take a boundary
-  value; without that support, do not claim a completed proof.
+  available. For parameter-dependent improper integrals, justify interchanges
+  of limits, derivatives, and integrals by stating the applicable result and
+  checking its hypotheses. See [rigor-and-citations](rigor-and-citations.md)
+  when a proof or external theorem is needed.
 - **Limits:** check one-sided behavior and path dependence in multiple
   dimensions.
 - **Series:** state expansion point, order, and remainder meaning.
@@ -99,7 +100,8 @@ argument and label the symbolic calculation as a check.
 
 ## Verify Symbolic Results
 
-Use more than one of:
+Choose checks that can expose a plausible error; use independent methods when
+branches, conditioning, or a consequential result warrant them:
 
 - exact substitution into the original relation;
 - simplification of the difference or residual;
@@ -108,8 +110,10 @@ Use more than one of:
 - comparison of series coefficients;
 - dimensional, parity, symmetry, or limiting-case checks.
 
-If SymPy returns an unevaluated object, explain that outcome and switch to a
-controlled numerical method only when the user permits approximation.
+If SymPy returns an unevaluated object, distinguish a tool limitation from
+nonexistence of a closed form. A controlled numerical method is appropriate
+when it meets the requested goal; respect exact-only requests and label every
+approximation.
 
 ## Use Numerical Fallback Carefully
 

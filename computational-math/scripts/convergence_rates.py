@@ -169,7 +169,7 @@ def main(argv: Iterable[str] | None = None) -> int:
                 raise ValueError("error columns must be unique")
             if args.scale in error_names:
                 raise ValueError("the scale column cannot also be an error column")
-            if "orders" in error_names:
+            if args.scale == "orders" or "orders" in error_names:
                 raise ValueError("'orders' is reserved for pairwise-order output")
             missing = [name for name in error_names if name not in fieldnames]
             if missing:

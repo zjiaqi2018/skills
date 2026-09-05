@@ -224,7 +224,7 @@ def main(argv: Iterable[str] | None = None) -> int:
                 else None
             ),
             "maximum_normalized_drift": (
-                maximum_absolute_drift / scale if scale > args.relative_floor else 0.0
+                maximum_absolute_drift / scale if scale > 0.0 else 0.0
             ),
             "maximum_step_increase": maximum_step_increase,
             "maximum_step_decrease": maximum_step_decrease,
@@ -233,6 +233,14 @@ def main(argv: Iterable[str] | None = None) -> int:
             "test_metric": test_metric,
             "expectation_pass": expectation_pass,
         }
+        for metric, value in summaries[name].items():
+            if isinstance(value, float) and not math.isfinite(value):
+                print(
+                    f"error: derived {metric} for {name!r} overflowed; "
+                    "rescale the quantity or tolerances",
+                    file=sys.stderr,
+                )
+                return 2
 
     overall_pass: bool | None = (
         all(expectation_results) if expectation_results else None
@@ -245,6 +253,7 @@ def main(argv: Iterable[str] | None = None) -> int:
         "expectation": args.expect,
         "absolute_tolerance": args.absolute_tolerance,
         "relative_tolerance": args.relative_tolerance,
+        "relative_floor": args.relative_floor,
         "overall_pass": overall_pass,
         "quantities": summaries,
     }

@@ -47,10 +47,13 @@ Before editing, map:
 | Adaptivity | estimator, marking, transfer, constraint rebuild |
 | Output | derived quantities, units, parallel-safe data writing |
 
-Keep this map in the implementation report so signs and terms can be reviewed
-without reverse-engineering C++.
+Include the affected part of this map in a substantial implementation report
+so signs and terms can be reviewed without reverse-engineering C++.
 
 ## Follow a Safe Implementation Sequence
+
+For a new solver, use the following dependencies. For an existing solver,
+inspect its lifecycle and modify only the relevant stages.
 
 1. Parse and validate parameters.
 2. Create or load the mesh; assign and verify boundary/material IDs.
@@ -108,7 +111,7 @@ exchange terms.
 
 ## Verify Before Optimizing
 
-Use:
+Select checks that exercise the changed behavior:
 
 - element-level integral and Jacobian tests;
 - patch/constant-state tests;

@@ -3,8 +3,9 @@
 Use this reference to verify CFD codes and computed solutions. Keep
 verification separate from validation against experiments or field data.
 
-Read `notation-and-definitions.md` before introducing error metrics, reference
-solutions, tolerances, or uncertainty symbols.
+Use [notation-and-definitions](notation-and-definitions.md) when the study needs
+substantial notation. Define error norms, reference solutions, and tolerances
+where they affect the conclusions.
 
 ## Contents
 
@@ -69,7 +70,8 @@ tested.
 - Build systematically related meshes; record effective resolution and quality.
 - Separate spatial and temporal studies by making the other error sufficiently
   small.
-- Use at least three refinement levels for an order claim.
+- Use at least three refinement levels for a credible empirical order study;
+  two points yield only a pairwise rate.
 - Inspect pairwise order, fitted order, monotonicity, and whether the asymptotic
   range has been reached.
 - Tighten algebraic tolerances enough that they do not contaminate the study.
@@ -80,12 +82,13 @@ tested.
 Use `../scripts/convergence_rates.py` for rate calculations, then interpret the
 result using the discretization and solution regularity.
 
-Treat every nominal convergence rate as a theorem-dependent target. Cite an
-inspected estimate, map its regularity, geometry, space, norm, and method
-hypotheses, and mark it `Provisional target` if the source cannot be verified.
-Then follow `reference-acquisition.md` and explicitly ask, “Can you provide
-[specific source or theorem]?” Include its exact destination under
-`references/user-provided/`; never call an uncited order “usual” or “expected.”
+Separate a nominal design order, an observed rate, and a proven error estimate.
+For a claimed guarantee, derive it or inspect a source and check its regularity,
+geometry, space, norm, and method hypotheses. An unverified target can guide an
+experiment if labeled provisional; it cannot establish a pass against theory.
+Use [reference acquisition](reference-acquisition.md) only when an unavailable
+source prevents the requested conclusion. Continue calculations supported by
+the available data.
 
 ## Audit Conservation and Invariants
 

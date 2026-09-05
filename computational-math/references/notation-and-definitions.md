@@ -1,78 +1,56 @@
 # Notation and Definitions
 
-Use before answers with new notation, equation-defined objects, or multiple
-displayed equations.
+Use for substantial derivations with many symbols or reused equations. Keep
+short calculations readable without turning them into a notation audit.
 
-## Choose the Output Mode
+## Output Mode
 
-Default chat, CLI, and direct responses to Unicode-screen mode; use TeX only
-when requested or targeting `.tex`. Print `θ`, `φ`, `∇`, `Δ`, `∂`, `∫`, `√`,
-`≤`, `∞`, and `ℝ` directly; never spell Greek variables as `theta` or `phi`
-outside code. Emit no TeX delimiters or commands such as dollar-delimited math,
-`\(...)`, `\[...]`, `\phi`, `\frac`, `\begin`, or `\tag`.
+Default chat and CLI equations to Unicode: `θ`, `φ`, `∇`, `Δ`, `∂`, `∫`, `√`,
+`≤`, `∞`, and `ℝ`. Use unambiguous notation such as `w_θ(ξ)`, `∂u/∂t`,
+`‖u‖`, `Aᵀ`, `x ∈ ℝⁿ ∖ {0}`, and `(a + b)/(c + d)`. Avoid raw TeX commands
+or delimiters in this mode. Preserve valid program identifiers and file syntax.
 
-Use unambiguous linear notation such as `w_θ(ξ)`, `∂u/∂t`, `‖u‖`, `Aᵀ`,
-`x ∈ ℝⁿ ∖ {0}`, and `(a + b)/(c + d)`. End numbered screen equations with
-`(1)`, `(2)`, and so on; use a plain-text block only for useful multiline
-alignment. For example:
+Use plain equation numbers when equations are referenced later:
 
 ```text
-I(φ) := ∫₀¹ exp(−φx²) dx.    (1)
+I(φ) := ∫₀¹ exp(−φx²) dx,  φ ∈ ℝ.    (1)
 ```
 
-In TeX mode, follow the target and use `\label{...}` with `\eqref{...}`. Never
-mix modes or treat this exception as permission for screen TeX. Keep program
-identifiers and file syntax valid; apply Unicode to surrounding prose and
-equations.
+Use TeX when the user requests it or the target artifact requires it, with
+`\label{...}` and `\eqref{...}` where supported. Keep notation consistent within
+the target format; use a plain-text block only when multiline alignment helps.
 
-## Admit Only Necessary Symbols
+## Define and Reuse Notation
 
-Introduce notation only for an independent object or a long compound expression
-whose reuse improves readability. Never name one gradient, Laplacian,
-divergence, derivative, curl, transpose, norm, trace, projection, or other short
-rewrite. Delete unused symbols; prefer the user's notation and plain language.
+- Give each symbol one meaning within its scope and each named object a
+  canonical symbol. Prefer the user's conventions; explain necessary changes.
+- Define relevant domain, codomain, dependence, function space, index range,
+  and assumptions at first use. Qualify norms and inner products when context
+  does not determine them.
+- Distinguish exact, discrete, time-level, updated, dimensional, and
+  nondimensional objects.
+- Introduce an auxiliary symbol when it has an independent mathematical role
+  or materially simplifies reuse. Prefer `∇_θ w_θ(ξ)` or `∇·u` to a one-use
+  alias. A residual or operator central to an algorithm can warrant a name
+  even when its expression is short.
+- Number defining equations reused across a derivation and results cited
+  later. Inline definitions and intermediate equalities need no number unless
+  they need a later cross-reference.
+- Refer back to definitions at a nonlocal use, scope change, or possible
+  ambiguity. Do not repeat a definition citation before every nearby formula.
 
-## Define Each Object Exactly Once
+Reuse dummy variables only with clear local scopes. Treat equivalent formulas
+as identities, not competing definitions.
 
-Within each scope, give every symbol one meaning and every object assigned
-notation one canonical symbol. At first use, define relevant domain/codomain,
-dependence, space, index set, and assumptions. Visibly distinguish exact,
-discrete, time-level, updated, restricted, dimensional, and nondimensional
-objects.
+## Check Traceability
 
-Any inline or displayed equality that introduces a symbol is a defining
-equation. Move an inline definition used later into a numbered display. Give
-each equation-defined object exactly one canonical number in Unicode-screen
-mode or one canonical `\label{...}` in TeX mode. Treat later equivalent
-formulas as identities, not second definitions with `:=`.
+Before delivering a substantial derivation, check for undefined or overloaded
+symbols, unused aliases, ambiguous dependencies, and broken equation references.
+For a long argument, a private symbol ledger can help; show a notation table
+only if useful to the reader or requested.
 
-Number any displayed equality that establishes notation, including a
-component/index convention such as
-`[∇_θ w(θ; ξ)]ᵢₐ := ∂w_i(θ; ξ)/∂θₐ    (2)`. Do not alias the operator
-application, but number and later reference its component convention.
-
-## Keep Definitions Traceable
-
-At the start of a contiguous calculation, cite every defining equation it
-uses. A heading, case, proof step, verification paragraph, or intervening prose
-starts a new block and requires fresh citations. Cite before the first formula;
-“then,” “therefore,” and proximity do not count. For example, write “using
-`I(φ)` defined in equation (1).”
-
-Reuse bound dummy variables only with unmistakable local scopes. Reuse other
-symbols only after a self-contained scope reset. Qualify norms or inner
-products by space when context does not determine it.
-
-## Run the Pre-Delivery Audit
-
-Scan every “let,” “set,” “denote,” `:=`, equality introducing notation, and
-nonstandard symbol. Maintain a temporary ledger:
-
-| Symbol | Meaning | Defining equation | Later block references |
-|---|---|---|---|
-
-Reject drafts containing unnecessary, unused, undefined, overloaded, renamed,
-or multiply defined symbols, or any missing a defining-equation label or a
-required later reference. Revise until the audit passes. Finally inspect each
-displayed equality for unnumbered definitions and each calculation block for
-uncited definitions.
+If the user explicitly requests an equation-by-equation notation audit, give
+every equation-defined object a canonical label and cite it at the start of
+each calculation block that uses it. Otherwise, use the proportional rules
+above. Notation defects call for editing; they do not by themselves disprove a
+mathematical claim.

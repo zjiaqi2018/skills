@@ -45,6 +45,16 @@ def safe_float(value: Any) -> float | None:
     return result if math.isfinite(result) else None
 
 
+def frobenius_norm(values: np.ndarray) -> float:
+    """Scale magnitudes before squaring to avoid spurious under/overflow."""
+    dtype = np.complex128 if np.iscomplexobj(values) else np.float64
+    magnitudes = np.abs(np.asarray(values, dtype=dtype)).ravel()
+    scale = float(magnitudes.max(initial=0.0))
+    if scale == 0.0 or not math.isfinite(scale):
+        return scale
+    return scale * float(np.linalg.norm(magnitudes / scale))
+
+
 def dense_diagnostics(
     matrix: np.ndarray,
     max_dense: int,
@@ -58,7 +68,7 @@ def dense_diagnostics(
     finite = bool(np.isfinite(matrix).all())
     nnz = int(np.count_nonzero(matrix))
     with np.errstate(over="ignore", invalid="ignore"):
-        frobenius = float(np.linalg.norm(matrix, ord="fro"))
+        frobenius = frobenius_norm(matrix)
     result: dict[str, Any] = {
         "storage": "dense",
         "shape": [int(rows), int(columns)],
@@ -94,7 +104,7 @@ def dense_diagnostics(
 
     with np.errstate(over="ignore", invalid="ignore"):
         difference = matrix - matrix.conj().T
-        symmetry_residual = float(np.linalg.norm(difference, ord="fro"))
+        symmetry_residual = frobenius_norm(difference)
     if not math.isfinite(symmetry_residual):
         result["advanced_diagnostics_skipped"] = (
             "symmetry residual overflowed; rescale the matrix"
@@ -156,7 +166,7 @@ def sparse_diagnostics(
         raise ValueError("matrix dimensions must be nonzero")
     finite = bool(np.isfinite(matrix.data).all())
     with np.errstate(over="ignore", invalid="ignore"):
-        frobenius = float(scipy.sparse.linalg.norm(matrix))
+        frobenius = frobenius_norm(matrix.data)
     result: dict[str, Any] = {
         "storage": "sparse",
         "shape": [int(rows), int(columns)],
@@ -180,7 +190,7 @@ def sparse_diagnostics(
 
     with np.errstate(over="ignore", invalid="ignore"):
         difference = matrix - matrix.getH()
-        symmetry_residual = float(scipy.sparse.linalg.norm(difference))
+        symmetry_residual = frobenius_norm(difference.data)
     if not math.isfinite(symmetry_residual):
         result["advanced_diagnostics_skipped"] = (
             "symmetry residual overflowed; rescale the matrix"

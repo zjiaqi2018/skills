@@ -9,6 +9,7 @@ import tempfile
 import unittest
 
 import numpy as np
+import yaml
 
 try:
     import scipy.sparse
@@ -30,75 +31,51 @@ def run_script(name: str, *arguments: str) -> subprocess.CompletedProcess[str]:
 
 
 class SkillIntegrityTests(unittest.TestCase):
-    def test_main_prompt_stays_lean_and_routes_to_existing_files(self) -> None:
-        text = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
-        self.assertLessEqual(len(text.split()), 775)
-        referenced = set(
-            re.findall(r"`(references/[^`]+\.md|scripts/[^`]+\.py)`", text)
-        )
-        self.assertTrue(referenced)
-        for relative_path in referenced:
-            self.assertTrue((SKILL_DIR / relative_path).is_file(), relative_path)
-        self.assertIn("references/notation-and-definitions.md", text)
-        self.assertIn("Do not deliver with an unused", text)
-        self.assertIn("never rename them as", text)
-        self.assertIn("do not name a short residual", text)
-        self.assertIn("Do not rely on proximity", text)
-        self.assertIn("Provisional target", text)
-        self.assertIn("Default screen output to Unicode math", text)
-        self.assertIn("Use TeX only on request", text)
-        self.assertNotIn(r"\(\nabla", text)
+    def test_bundled_resource_links_resolve(self) -> None:
+        entrypoint = SKILL_DIR / "SKILL.md"
+        pending = [entrypoint]
+        visited: set[Path] = set()
+        linked: set[Path] = set()
+        while pending:
+            document = pending.pop()
+            if document in visited:
+                continue
+            visited.add(document)
+            text = document.read_text(encoding="utf-8")
+            references = re.findall(
+                r"\[[^\]\n]*\]\(([^)\s]+)\)|`([^`\n]+\.(?:md|py))`", text
+            )
+            for markdown_link, code_path in references:
+                reference = markdown_link or code_path
+                if re.match(r"[a-zA-Z][a-zA-Z0-9+.-]*:", reference):
+                    continue
+                relative_path = reference.split("#", 1)[0]
+                if not relative_path:
+                    continue
+                target = (document.parent / relative_path).resolve()
+                with self.subTest(document=document.name, reference=reference):
+                    self.assertTrue(target.is_relative_to(SKILL_DIR), reference)
+                    self.assertTrue(target.is_file(), reference)
+                linked.add(target)
+                if target.suffix == ".md":
+                    pending.append(target)
 
-    def test_rigor_contract_keeps_exact_statuses(self) -> None:
-        text = (SKILL_DIR / "references" / "rigor-and-citations.md").read_text(
-            encoding="utf-8"
-        )
-        statuses = (
-            "Proof status: PROVED",
-            "Proof status: FAILED",
-            "Proof status: FAILED — claim disproved",
-            "Proof status: FAILED AS STATED; PROVED UNDER ADDITIONAL CONDITIONS",
-        )
-        for status in statuses:
-            self.assertIn(status, text)
-        self.assertIn("notation-and-definitions.md", text)
-        self.assertIn("own plain line", text)
-
-    def test_notation_contract_keeps_hard_gates(self) -> None:
-        text = (SKILL_DIR / "references" / "notation-and-definitions.md").read_text(
-            encoding="utf-8"
-        )
-        self.assertLessEqual(len(text.split()), 550)
-        self.assertRegex(text, r"every object assigned\s+notation one canonical symbol")
-        self.assertIn("Any inline or displayed equality", text)
-        self.assertIn("component/index convention", text)
-        self.assertIn("missing a defining-equation label", text)
-        self.assertIn("required later reference", text)
-        self.assertIn(
-            "Default chat, CLI, and direct responses to Unicode-screen mode", text
-        )
-        self.assertIn("φ", text)
-        self.assertIn("x ∈ ℝⁿ ∖ {0}", text)
-        self.assertIn("I(φ) := ∫₀¹ exp(−φx²) dx", text)
-        self.assertIn("permission for screen TeX", text)
-        self.assertRegex(text, r"Keep program\s+identifiers and file syntax valid")
+        resources = set((SKILL_DIR / "references").glob("*.md"))
+        resources.update(SCRIPTS_DIR.glob("*.py"))
+        self.assertFalse(resources - linked, f"Unreachable resources: {resources - linked}")
 
     def test_interface_prompt_invokes_skill(self) -> None:
-        text = (SKILL_DIR / "agents" / "openai.yaml").read_text(encoding="utf-8")
-        self.assertIn("$computational-math", text)
-        self.assertIn("Unicode math on screen", text)
-
-    def test_regular_instructions_do_not_teach_tex_screen_math(self) -> None:
-        paths = [SKILL_DIR / "SKILL.md"]
-        paths.extend(
-            path
-            for path in (SKILL_DIR / "references").glob("*.md")
-            if path.name != "notation-and-definitions.md"
+        metadata = yaml.safe_load(
+            (SKILL_DIR / "agents" / "openai.yaml").read_text(encoding="utf-8")
         )
-        for path in paths:
-            text = path.read_text(encoding="utf-8")
-            for forbidden in (r"\(", r"\[", r"\phi", r"\frac", r"\begin{"):
-                self.assertNotIn(forbidden, text, f"{path.name}: {forbidden}")
+        frontmatter = yaml.safe_load(
+            (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8").split("---", 2)[1]
+        )
+        interface = metadata["interface"]
+        self.assertIn(f"${frontmatter['name']}", interface["default_prompt"])
+        self.assertTrue(interface["display_name"])
+        self.assertGreaterEqual(len(interface["short_description"]), 25)
+        self.assertLessEqual(len(interface["short_description"]), 64)
 
     def test_all_helpers_expose_help(self) -> None:
         for name in (
@@ -111,6 +88,20 @@ class SkillIntegrityTests(unittest.TestCase):
 
 
 class ConvergenceRatesTests(unittest.TestCase):
+    def test_reserved_scale_name_is_rejected_in_every_format(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "reserved.csv"
+            path.write_text("orders,error\n0.5,0.25\n0.25,0.0625\n", encoding="utf-8")
+            for output_format in ("markdown", "json", "csv"):
+                with self.subTest(output_format=output_format):
+                    result = run_script(
+                        "convergence_rates.py", str(path),
+                        "--scale", "orders", "--format", output_format,
+                    )
+                    self.assertEqual(result.returncode, 2, result.stderr)
+                    self.assertIn("reserved", result.stderr)
+                    self.assertEqual(result.stdout, "")
+
     def test_second_order_data(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "rates.csv"
@@ -178,6 +169,42 @@ class ConvergenceRatesTests(unittest.TestCase):
 
 
 class ConservationAuditTests(unittest.TestCase):
+    def test_normalized_drift_is_independent_of_units(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "mass.csv"
+            for magnitude in (1.0, 1e-31, 1e31):
+                with self.subTest(magnitude=magnitude):
+                    path.write_text(f"time,mass\n0,0\n1,{magnitude}\n", encoding="utf-8")
+                    result = run_script("conservation_audit.py", str(path), "--format", "json")
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    summary = json.loads(result.stdout)["quantities"]["mass"]
+                    self.assertEqual(summary["maximum_normalized_drift"], 1.0)
+                    self.assertIsNone(summary["maximum_relative_drift"])
+
+    def test_derived_overflow_is_a_clean_error(self) -> None:
+        cases = (
+            ("time,mass\n0,1e308\n1,-1e308\n", []),
+            ("time,mass\n0,1e-308\n1,1e308\n", ["--relative-floor", "0"]),
+            ("time,mass\n0,1\n1,2\n", [
+                "--relative-tolerance", "1e308", "--expect", "conserved",
+                "--fail-on-violation",
+            ]),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "overflow.csv"
+            for contents, options in cases:
+                for output_format in ("markdown", "json"):
+                    with self.subTest(contents=contents, output_format=output_format):
+                        path.write_text(contents, encoding="utf-8")
+                        result = run_script(
+                            "conservation_audit.py", str(path), *options,
+                            "--format", output_format,
+                        )
+                        self.assertEqual(result.returncode, 2, result.stderr)
+                        self.assertIn("overflowed", result.stderr)
+                        self.assertNotIn("Traceback", result.stderr)
+                        self.assertEqual(result.stdout, "")
+
     def test_nonincreasing_expectation_passes(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "energy.csv"
@@ -222,6 +249,29 @@ class ConservationAuditTests(unittest.TestCase):
 
 
 class MatrixDiagnosticsTests(unittest.TestCase):
+    def test_symmetry_diagnostic_is_independent_of_units(self) -> None:
+        storage_types = ("dense", "sparse") if scipy is not None else ("dense",)
+        with tempfile.TemporaryDirectory() as directory:
+            for storage in storage_types:
+                for magnitude in (1.0, 1e-200, 1e200):
+                    with self.subTest(storage=storage, magnitude=magnitude):
+                        matrix = magnitude * np.array([[2.0, 1.0], [0.0, 2.0]])
+                        if storage == "sparse":
+                            path = Path(directory) / "matrix.npz"
+                            scipy.sparse.save_npz(path, scipy.sparse.csr_matrix(matrix))
+                        else:
+                            path = Path(directory) / "matrix.npy"
+                            np.save(path, matrix)
+                        result = run_script("matrix_diagnostics.py", str(path))
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                        data = json.loads(result.stdout)
+                        self.assertAlmostEqual(data["frobenius_norm"] / magnitude, 3.0)
+                        self.assertAlmostEqual(
+                            data["relative_symmetry_residual"], np.sqrt(2.0) / 3.0,
+                        )
+                        self.assertFalse(data["hermitian_within_tolerance"])
+                        self.assertNotIn("cholesky_succeeded", data)
+
     def test_dense_spd_matrix(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "matrix.npy"
