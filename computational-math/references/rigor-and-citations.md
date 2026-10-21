@@ -68,7 +68,10 @@ For a requested proof or guarantee, clearly distinguish:
 | Incomplete | Identify the first unclosed step; failure to find a proof is not a counterexample. |
 | Disproved | Give a counterexample satisfying the assumptions and violating the conclusion. |
 
-Plain prose is sufficient unless the user requests a formal status report.
+For a requested claim not proved as stated, explicitly say
+`Proof status: FAILED`, or `Proof status: FAILED — claim disproved` for a
+counterexample. Identify missing conditions. Otherwise plain prose is sufficient
+unless the user requests a formal status report.
 If correcting a disproved statement, report both its counterexample and the
 separately proved correction. Do not collapse them into one ambiguous status.
 

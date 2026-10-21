@@ -153,11 +153,14 @@ absolute/relative tolerances; use `--fail-on-violation` in automated checks.
 | Energy growth | convective form, coupling signs, time integration, boundary/source work |
 | Parallel mismatch | ownership, ghost exchange, reductions, nondeterministic ordering |
 
-Change one factor at a time and preserve the smallest reproducing case.
+Change one factor at a time. Retain a minimal reproducer when the issue remains
+unresolved or it becomes a regression test; apply the main skill's cleanup
+policy to disposable runs once diagnosis is complete.
 
 ## Produce a Verification Evidence Report
 
-Include:
+Report in the response unless a file is requested. Preserve requested study
+data and necessary scientific evidence; include only applicable evidence:
 
 - verification claim and acceptance criteria;
 - exact/manufactured solution or benchmark definition;

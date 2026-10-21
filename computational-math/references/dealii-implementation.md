@@ -66,8 +66,9 @@ inspect its lifecycle and modify only the relevant stages.
 8. Assemble/distribute or implement matrix-free application.
 9. Configure linear/nonlinear solvers from operator structure.
 10. Apply constraints and update ghost values at the correct lifecycle points.
-11. Add output, restart, and diagnostic quantities.
-12. Add unit, regression, and refinement tests.
+11. Add output/restart capabilities only when needed; keep diagnostic output
+    minimal and place disposable runs outside the source tree.
+12. Add checks that exercise the implemented behavior.
 
 Rebuild DoFs, constraints, sparsity, and transferred state in the correct order
 after mesh adaptation.
@@ -129,7 +130,8 @@ and I/O separately. Preserve a small deterministic verification configuration.
 
 ## Deliver an Implementation Report
 
-Include:
+Report in the response unless a file is requested; include only applicable
+evidence:
 
 - governing and discrete equations;
 - mathematics-to-code map;

@@ -16,7 +16,7 @@ Use plain equation numbers when equations are referenced later:
 I(φ) := ∫₀¹ exp(−φx²) dx,  φ ∈ ℝ.    (1)
 ```
 
-Use TeX when the user requests it or the target artifact requires it, with
+Use TeX when the user requests it or writing a `.tex` file, with
 `\label{...}` and `\eqref{...}` where supported. Keep notation consistent within
 the target format; use a plain-text block only when multiline alignment helps.
 
