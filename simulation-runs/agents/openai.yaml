@@ -1,0 +1,4 @@
+interface:
+  display_name: "Simulation Runs"
+  short_description: "Record, find, and reproduce simulation runs"
+  default_prompt: "Use $simulation-runs to record this simulation and the details needed to reproduce it."
