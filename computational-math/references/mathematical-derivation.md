@@ -9,32 +9,22 @@ terms without rebuilding an unrelated full proof.
 
 ## Contents
 
-- Problem and notation ledger
+- Claim and assumptions
 - Model derivation
 - Weak-form derivation
 - Estimates and proof construction
 - Discrete derivation
 - Verification checklist
 
-## Build a Problem and Notation Ledger
+## Claim and Assumptions
 
-Before deriving, record:
-
-- independent variables and their domains;
-- unknown fields, scalar/vector/tensor type, and function spaces;
-- parameters, signs, dimensions, admissible ranges, and limiting regimes;
-- labels for reused defining equations and important results;
-- a unique canonical symbol for each object assigned notation and a unique
-  meaning for each symbol within scope;
-- notation that represents an independent quantity or makes reuse clearer;
-- initial, essential, natural, periodic, interface, and far-field conditions;
-- regularity needed for differentiation, integration by parts, traces, or
-  compactness;
-- the desired conclusion and the norm or topology in which it is stated.
-
-Do not hide a missing hypothesis inside a calculation. If a proof needs
-positivity, smoothness, coercivity, convexity, compatibility, or a zero-mean
-condition, state it when first used.
+State what the derivation must establish and, for an estimate, in which norm.
+Introduce spaces, units, admissible parameters, boundary data, and regularity
+where they affect an inference. For example, testing with the solution itself
+requires an admissible test function. In a weak formulation with prescribed
+nonzero Dirichlet data, a boundary lifting can supply a test function with
+zero trace. For a long derivation, keep reused definitions easy to find.
+[Notation and definitions](notation-and-definitions.md)
 
 ## Derive a Mathematical Model
 

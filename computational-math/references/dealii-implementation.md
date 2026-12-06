@@ -12,27 +12,18 @@ finite-element solver in C++ with deal.II.
 - Nonlinear and transient problems
 - Verification and performance
 
-## Inspect the Project First
+## Locate the Affected Operator
 
-Determine:
-
-- deal.II version and configuration;
-- CMake targets and established build/test commands;
-- spatial dimension and number types;
-- serial, shared-memory, or distributed triangulation;
-- linear-algebra backend and MPI usage;
-- finite elements, mapping, quadrature, and mesh format;
-- assembly versus matrix-free design;
-- parameter and checkpoint formats;
-- formatting, testing, and ownership conventions.
-
-Do not paste APIs from a different deal.II release without checking the target
-project. Prefer patterns already used successfully in the repository and the
-matching installed tutorial/examples.
+For an existing solver, follow the configured driver to the active assembly
+routine or matrix-free kernel. Check the finite element, mapping, quadrature,
+constraints, and parallel ownership that affect that term. Use the project's
+build target and matching deal.II headers or examples for version-sensitive
+calls. For a new solver, establish the dimension, mesh, algebra backend, and
+boundary conditions before choosing the operator and data layout.
 
 ## Create a Mathematics-to-Code Map
 
-Before editing, map:
+Use the relevant rows to connect a change in the formulation to its implementation.
 
 | Mathematics | deal.II implementation concern |
 |---|---|

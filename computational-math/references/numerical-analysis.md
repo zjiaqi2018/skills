@@ -33,19 +33,12 @@ Method selection must follow this structure rather than familiarity alone.
 
 ## Separate the Approximation Layers
 
-Analyze independently:
-
-1. model or closure error;
-2. spatial discretization error;
-3. temporal discretization error;
-4. quadrature or geometry approximation error;
-5. nonlinear linearization error;
-6. algebraic solver error;
-7. floating-point error;
-8. sampling or data error.
-
-State which layer dominates the requested result. Do not tighten a linear
-solver far below the discretization error without a reason.
+Consider which errors can affect the quantity of interest. These can arise
+from the model or data, space and time discretization, geometry or quadrature,
+nonlinear and linear solves, or floating-point arithmetic. Identify a dominant
+source only when a bound or controlled comparison supports that conclusion.
+For example, tighten solver tolerances at fixed mesh and timestep to measure
+how much they affect the quantity.
 
 For a curved or nonpolygonal physical domain approximated by a mesh domain
 `Ω_h`, define both domains and the map or lift between them. Track
@@ -94,7 +87,10 @@ an unconditional claim.
   or empirical.
 - Track constants that deteriorate with Reynolds number, diffusion, penalty
   parameters, final time, or solution regularity.
-- Separate spatial and temporal orders through independent studies.
+- When mesh and timestep vary together, the measured rate belongs to that
+  refinement path. A first-order time error can look quadratic in mesh size
+  if Δt is proportional to h². To measure spatial order, refine the mesh with
+  temporal error demonstrably negligible. Reverse the roles for temporal order.
 - Do not infer formal order from two points or from data outside the asymptotic
   regime.
 
